@@ -186,7 +186,7 @@ Use it only for apps you own or are authorized to test.
 
 ## Status
 
-- Version 1.1.0 (2026-12-02), Electron 45.3.3, packaged for Apple Silicon (`arm64`).
+- Version 1.2.0 (2026-12-06), Electron 45.3.3, packaged for Apple Silicon (`arm64`).
 - 154 Node tests and 3 Go tests pass, including real ad-hoc signing of a compiled fixture app and Analyze/unfairplay runs on a real compiled fixture `.ipa`. An end-to-end run drives the real window and saves screenshots.
 - Not yet confirmed live by the test suite: an App Store sign-in and download, a Frida decrypt, an unfairplay decrypt with a model from the wrong Apple ID (its error text comes from the tool's source), a real-device install through `devicectl`, and the real Xcode call that creates a certificate and profile. All are covered by tests with the external tool replaced.
 - The built `.app` is signed with a real identity when one exists on the build Mac (a free Xcode "Apple Development" certificate counts — any Apple ID, no paid Developer Program needed), falling back to ad-hoc otherwise. Either way it is not notarized: it opens on a Mac that trusts that identity or built it; other Macs block it. A real identity (not ad-hoc) is also needed for the App Store session to survive a relaunch.

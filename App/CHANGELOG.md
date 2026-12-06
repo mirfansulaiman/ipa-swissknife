@@ -4,7 +4,9 @@ All notable changes to IPA Swissknife. Dates are when the work landed in this se
 
 ## [Unreleased]
 
-Standards audit (2026-12-04).
+## [1.2.0] - 2026-12-06
+
+Standards audit (2026-12-04), security hardening and the first public release.
 
 ### Security
 - The SQLite preview caps each query at 1 MB of output (`exec.run` gained `maxStdoutBytes`, which stops the tool and marks the result truncated), shortens text cells to 1,000 characters and shows blobs as `<blob N bytes>`, so a database of huge cells cannot fill memory.
