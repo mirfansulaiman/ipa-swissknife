@@ -1,6 +1,6 @@
 {
   "name": "ipa-swissknife",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Re-sign iOS .ipa files with a provisioning profile and install them on simulators and devices.",
   "author": "mirfansulaiman (https://github.com/mirfansulaiman)",
   "main": "main.js",
