@@ -1,0 +1,68 @@
+'use strict';
+const { contextBridge, ipcRenderer, webUtils } = require('electron');
+
+const call = (channel) => (arg) => ipcRenderer.invoke(channel, arg);
+const on = (channel) => (cb) => {
+  const listener = (_e, payload) => cb(payload);
+  ipcRenderer.on(channel, listener);
+  return () => ipcRenderer.removeListener(channel, listener);
+};
+
+contextBridge.exposeInMainWorld('signer', {
+  checkEnv: call('env:check'),
+  listProfiles: call('profiles:list'),
+  importProfile: call('profiles:import'),
+  revealProfiles: call('profiles:reveal'),
+  listIdentities: call('identities:list'),
+  chooseIpa: call('ipa:choose'),
+  inspectIpa: call('ipa:inspect'),
+  chooseOutput: call('output:choose'),
+  startSign: call('sign:start'),
+  cancelSign: call('sign:cancel'),
+  listTargets: call('targets:list'),
+  install: call('install:run'),
+  deleteProfile: call('profiles:delete'),
+  deleteIdentity: call('identities:delete'),
+  listTeams: call('dummy:teams'),
+  createDummy: call('dummy:create'),
+  onDummyProgress: on('dummy:progress'),
+  storeStatus: call('appstore:status'),
+  storeLogin: call('appstore:login'),
+  storeLogout: call('appstore:logout'),
+  storeSearch: call('appstore:search'),
+  storeVersions: call('appstore:versions'),
+  storeDownload: call('appstore:download'),
+  onStoreProgress: on('appstore:progress'),
+  decrypt: call('decrypt:run'),
+  onDecryptProgress: on('decrypt:progress'),
+  unfairplayStatus: call('unfairplay:status'),
+  unfairplaySetupCommand: call('unfairplay:setupCommand'),
+  unfairplayGetPath: call('unfairplay:getPath'),
+  unfairplaySetPath: call('unfairplay:setPath'),
+  unfairplayOpenAppStore: call('unfairplay:openAppStore'),
+  unfairplayListInstalledApps: call('unfairplay:listInstalledApps'),
+  unfairplaySetup: call('unfairplay:setup'),
+  unfairplayDecrypt: call('unfairplay:decrypt'),
+  unfairplayVerify: call('unfairplay:verify'),
+  explorerOpen: call('explorer:open'),
+  explorerTree: call('explorer:tree'),
+  explorerRead: call('explorer:read'),
+  explorerWrite: call('explorer:write'),
+  explorerDelete: call('explorer:delete'),
+  explorerAdd: call('explorer:add'),
+  explorerRepackage: call('explorer:repackage'),
+  analyzeRun: call('analyze:run'),
+  onAnalyzeProgress: on('analyze:progress'),
+  getLog: call('log:get'),
+  saveLog: call('log:save'),
+  clearLog: call('log:clear'),
+  reveal: call('path:reveal'),
+  openLink: call('link:open'),
+  setTheme: call('theme:set'),
+  pathForFile: (file) => webUtils.getPathForFile(file),
+  onProgress: on('sign:progress'),
+  onLog: on('log:entry'),
+  onMenuOpenIpa: on('menu:open-ipa'),
+  onMenuImportProfile: on('menu:import-profile'),
+  onMenuView: on('menu:view'),
+});

@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:">
+  <title>IPA Swissknife</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="icon-sprite" aria-hidden="true" focusable="false">
+    <symbol id="icon-acquire" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol>
+    <symbol id="icon-sign" viewBox="0 0 24 24"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 013 3L8 19l-4 1z"/><path d="M14.5 6.5l3 3"/></symbol>
+    <symbol id="icon-install" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/></symbol>
+    <symbol id="icon-activity" viewBox="0 0 24 24"><path d="M3 12h4l2-7 4 14 2-7h6"/></symbol>
+    <symbol id="icon-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4.4 3.6-7 8-7s8 2.6 8 7"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16.6" y1="16.6" x2="21" y2="21"/></symbol>
+    <symbol id="icon-file" viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M15 2v5h5"/></symbol>
+    <symbol id="icon-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol>
+    <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 2l8 3.5v5.5c0 5-3.4 8.7-8 10.5-4.6-1.8-8-5.5-8-10.5V5.5z"/></symbol>
+    <symbol id="icon-external" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><path d="M15 3h6v6"/><line x1="10" y1="14" x2="21" y2="3"/></symbol>
+    <symbol id="icon-refresh" viewBox="0 0 24 24"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.5 9a9 9 0 0114.1-3.4L23 10M20.5 15a9 9 0 01-14.1 3.4L1 14"/></symbol>
+    <symbol id="icon-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 11-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 015.4-5.4z"/></symbol>
+    <symbol id="icon-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></symbol>
+    <symbol id="icon-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="M11.3 11.3L21 1.6M15.5 7.4l3 3M12 11l3 3"/></symbol>
+    <symbol id="icon-unlock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 017-2.6"/></symbol>
+    <symbol id="icon-x" viewBox="0 0 24 24"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></symbol>
+    <symbol id="icon-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></symbol>
+    <symbol id="icon-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13a2 2 0 002 2h6a2 2 0 002-2l1-13"/></symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+    <symbol id="icon-save" viewBox="0 0 24 24"><path d="M5 3h11l5 5v13H5z"/><path d="M8 3v6h8V3"/><path d="M7 21v-7h10v7"/></symbol>
+    <symbol id="icon-package" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><line x1="12" y1="13" x2="12" y2="21"/></symbol>
+    <symbol id="icon-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="4" x2="9" y2="20"/></symbol>
+  </svg>
+
+  <aside class="sidebar">
+    <div class="brand">
+      <h1>IPA Swissknife</h1>
+      <p id="env-line" class="meta" aria-live="polite">Checking Xcode tools…</p>
+    </div>
+
+    <nav aria-label="Workflow" class="nav">
+      <button type="button" class="nav-item" id="nav-acquire" data-view="acquire">
+        <span class="nav-row"><svg class="icon" aria-hidden="true"><use href="#icon-acquire"/></svg><span class="nav-title">Acquire</span></span>
+        <span class="nav-state" id="nav-acquire-state"></span>
+      </button>
+      <button type="button" class="nav-item" id="nav-sign" data-view="sign" aria-current="page">
+        <span class="nav-row"><svg class="icon" aria-hidden="true"><use href="#icon-sign"/></svg><span class="nav-title">Sign</span></span>
+        <span class="nav-state" id="nav-sign-state"></span>
+      </button>
+      <button type="button" class="nav-item" id="nav-explore" data-view="explore">
+        <span class="nav-row"><svg class="icon" aria-hidden="true"><use href="#icon-folder"/></svg><span class="nav-title">Explore</span></span>
+        <span class="nav-state" id="nav-explore-state"></span>
+      </button>
+      <button type="button" class="nav-item" id="nav-analyze" data-view="analyze">
+        <span class="nav-row"><svg class="icon" aria-hidden="true"><use href="#icon-shield"/></svg><span class="nav-title">Analyze</span></span>
+        <span class="nav-state" id="nav-analyze-state"></span>
+      </button>
+      <button type="button" class="nav-item" id="nav-install" data-view="install">
+        <span class="nav-row"><svg class="icon" aria-hidden="true"><use href="#icon-install"/></svg><span class="nav-title">Install</span></span>
+        <span class="nav-state" id="nav-install-state"></span>
+      </button>
+      <button type="button" class="nav-item" id="nav-activity" data-view="activity">
+        <span class="nav-row"><svg class="icon" aria-hidden="true"><use href="#icon-activity"/></svg><span class="nav-title">Activity</span></span>
+        <span class="nav-state" id="nav-activity-state"></span>
+      </button>
+    </nav>
+
+    <div class="side-foot">
+      <label class="theme-pick">
+        <span class="meta">Appearance</span>
+        <select id="theme" aria-label="Appearance">
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
+      <p class="meta owner">© 2026 <button type="button" class="link-button" data-link="https://github.com/mirfansulaiman" aria-label="mirfansulaiman on GitHub (opens in browser)">mirfansulaiman</button></p>
+    </div>
+  </aside>
+
+  <div class="content">
+    <div id="env-banner" class="banner banner-warn" role="alert" hidden></div>
+
+    <!-- Sign -->
+    <section class="view" id="view-sign" aria-labelledby="title-sign">
+      <header class="view-head">
+        <h2 id="title-sign">Sign an .ipa</h2>
+        <p class="meta">Pick the app, then the certificate and profile that will sign it.</p>
+      </header>
+
+      <div class="view-body">
+        <div id="result" role="status" aria-live="polite"></div>
+
+        <fieldset class="card" id="drop-zone">
+          <legend>Input file</legend>
+          <div class="row">
+            <input id="ipa-path" type="text" readonly aria-label="Selected .ipa file" placeholder="Drop an .ipa here, or choose one">
+            <button id="choose-ipa" type="button">Choose .ipa…</button>
+          </div>
+          <div id="ipa-status" class="status" aria-live="polite"></div>
+          <dl id="ipa-info" class="facts" hidden></dl>
+        </fieldset>
+
+        <div class="pair">
+          <fieldset class="card">
+            <legend>Certificate</legend>
+            <label class="field" for="identity">
+              <span class="label">Signing certificate</span>
+              <select id="identity" disabled><option>Loading certificates…</option></select>
+              <span id="identity-note" class="note" aria-live="polite"></span>
+            </label>
+            <div class="row row-tight">
+              <button id="open-guide-cert" type="button" class="link-button">Create one with Xcode</button>
+              <button id="delete-identity" type="button" class="link-button" disabled>Delete…</button>
+            </div>
+          </fieldset>
+
+          <fieldset class="card">
+            <legend>Provisioning profile</legend>
+            <div class="field">
+              <label class="label" for="profile">Profile</label>
+              <div class="row">
+                <select id="profile" disabled><option>Loading profiles…</option></select>
+                <button id="import-profile" type="button">Import…</button>
+              </div>
+              <span id="profile-note" class="note" aria-live="polite"></span>
+              <div class="row row-tight">
+                <button id="open-guide" type="button" class="link-button">Profile guide</button>
+                <button id="rescan" type="button" class="link-button">Rescan</button>
+                <button id="delete-profile" type="button" class="link-button" disabled>Delete…</button>
+              </div>
+            </div>
+            <div id="assets-alert" class="banner banner-warn" role="status" hidden></div>
+          </fieldset>
+        </div>
+
+        <fieldset class="card">
+          <legend>App details</legend>
+          <div class="pair pair-flat">
+            <label class="field" for="bundle-id">
+              <span class="label">New bundle ID <span class="optional">optional</span></span>
+              <input id="bundle-id" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" class="mono">
+              <span id="bundle-note" class="note" aria-live="polite">Leave empty to keep the app's own ID.</span>
+            </label>
+            <label class="field" for="display-name">
+              <span class="label">Display name <span class="optional">optional</span></span>
+              <input id="display-name" type="text" autocomplete="off">
+            </label>
+          </div>
+          <label class="check" for="remove-ext">
+            <input id="remove-ext" type="checkbox">
+            <span>Remove app extensions and the Watch app</span>
+          </label>
+          <div class="field">
+            <label class="label" for="output-path">Output file</label>
+            <div class="row">
+              <input id="output-path" type="text" readonly placeholder="Chosen after you pick an .ipa">
+              <button id="choose-output" type="button">Choose…</button>
+            </div>
+          </div>
+        </fieldset>
+      </div>
+
+      <footer class="view-foot">
+        <div class="foot-status">
+          <span id="start-hint" class="note" aria-live="polite"></span>
+          <div class="bar" role="progressbar" aria-label="Signing progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="bar-fill" class="bar-fill"></div></div>
+          <span id="progress-message" class="meta" aria-live="polite"></span>
+        </div>
+        <div class="foot-actions">
+          <button id="cancel" type="button" hidden>Cancel</button>
+          <button id="start" type="button" class="primary" disabled>Sign .ipa</button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- Install -->
+    <!-- Acquire -->
+    <section class="view" id="view-acquire" aria-labelledby="title-acquire" hidden>
+      <header class="view-head">
+        <h2 id="title-acquire">Get an app from the App Store</h2>
+        <p class="meta">Use only for apps you are authorised to test. Downloads stay encrypted until decrypted on a jailbroken target.</p>
+      </header>
+
+      <div class="view-body">
+        <fieldset class="card" id="acq-login-card">
+          <legend class="legend-icon"><svg class="icon" aria-hidden="true"><use href="#icon-user"/></svg><span>Apple ID</span></legend>
+          <div id="acq-signed-out" class="stack">
+            <label class="field"><span>E-mail</span><input id="acq-email" type="email" autocomplete="username" spellcheck="false"></label>
+            <label class="field"><span>Password</span><input id="acq-password" type="password" autocomplete="current-password"></label>
+            <label class="field" id="acq-code-row" hidden><span>Verification code</span><input id="acq-code" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></label>
+            <div class="row"><button id="acq-login" type="button" class="primary"><svg class="icon" aria-hidden="true"><use href="#icon-user"/></svg>Sign in</button></div>
+            <span class="note">The password goes to Apple and is kept only in an encrypted session on this Mac. A dedicated account is safer: Apple may rate-limit or lock accounts used this way.</span>
+          </div>
+          <div id="acq-signed-in" hidden>
+            <p id="acq-account" class="meta"></p>
+            <div class="row"><button id="acq-logout" type="button">Sign out and delete session</button></div>
+          </div>
+          <span id="acq-login-note" class="note" aria-live="polite"></span>
+        </fieldset>
+
+        <fieldset class="card" id="acq-search-card" disabled>
+          <legend class="legend-icon"><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg><span>Search</span></legend>
+          <div class="row">
+            <input id="acq-term" type="search" aria-label="App name" placeholder="App name">
+            <button id="acq-search" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg>Search</button>
+          </div>
+          <select id="acq-results" size="6" aria-label="Search results" hidden></select>
+          <span id="acq-search-note" class="note" aria-live="polite"></span>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend class="legend-icon"><svg class="icon" aria-hidden="true"><use href="#icon-unlock"/></svg><span>Decrypt</span></legend>
+          <div class="row">
+            <input id="acq-file" type="text" readonly aria-label="Downloaded .ipa to decrypt" placeholder="Filled after a download, or choose a store .ipa">
+            <button id="acq-choose" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-file"/></svg>Choose .ipa…</button>
+          </div>
+
+          <div class="engine-pick" role="radiogroup" aria-label="Decrypt engine">
+            <label class="engine-option">
+              <input type="radio" name="acq-engine" id="acq-engine-frida" value="frida" checked>
+              <svg class="icon" aria-hidden="true"><use href="#icon-cpu"/></svg>
+              <span>Frida, on a target device</span>
+            </label>
+            <label class="engine-option">
+              <input type="radio" name="acq-engine" id="acq-engine-unfairplay" value="unfairplay">
+              <svg class="icon" aria-hidden="true"><use href="#icon-shield"/></svg>
+              <span>unfairplay, on this Mac</span>
+            </label>
+          </div>
+
+          <div id="acq-frida-engine" class="engine-panel">
+            <div class="row">
+              <select id="acq-target" aria-label="Jailbroken target" disabled><option>Looking for devices…</option></select>
+              <button id="acq-refresh" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-refresh"/></svg>Refresh</button>
+            </div>
+            <span class="note">Needs a jailbroken device or vphone guest with frida-server running. The app is installed and left there; only its process is stopped.</span>
+          </div>
+
+          <div id="acq-unfairplay-engine" class="engine-panel" hidden>
+            <p id="acq-unfairplay-status" class="note" aria-live="polite">Checking…</p>
+
+            <label class="field" id="acq-unfairplay-model-field" hidden>
+              <span class="label legend-icon"><svg class="icon" aria-hidden="true"><use href="#icon-key"/></svg>Decrypt model</span>
+              <select id="acq-unfairplay-models" aria-label="Saved decrypt model"><option value="">Use the newest saved model</option></select>
+            </label>
+
+            <details class="manual" id="acq-unfairplay-setup-details">
+              <summary><svg class="icon" aria-hidden="true"><use href="#icon-wrench"/></svg>Set up unfairplay <span class="optional">once per Apple ID</span></summary>
+            <ol class="flow">
+              <li class="flow-step">
+                <span class="flow-num">1</span>
+                <div class="flow-body">
+                  <span class="flow-head"><svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg>Open the App Store</span>
+                  <div class="row">
+                    <button id="acq-unfairplay-open-store" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg>Open App Store…</button>
+                  </div>
+                  <span class="note">Find an iPhone &amp; iPad app there (not a native Mac app), install it, open it once from Launchpad.</span>
+                </div>
+              </li>
+
+              <li class="flow-step">
+                <span class="flow-num">2</span>
+                <div class="flow-body">
+                  <span class="flow-head"><svg class="icon" aria-hidden="true"><use href="#icon-install"/></svg>Pick the installed app</span>
+                  <div class="row">
+                    <select id="acq-unfairplay-apps" aria-label="Installed iPhone &amp; iPad app" disabled><option value="">Looking for installed apps…</option></select>
+                    <button id="acq-unfairplay-refresh-apps" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-refresh"/></svg>Refresh</button>
+                  </div>
+                  <span class="note">Only apps with the "iPhone &amp; iPad App on Mac" layout are listed; a native Mac app never appears here.</span>
+                </div>
+              </li>
+
+              <li class="flow-step">
+                <span class="flow-num">3</span>
+                <div class="flow-body">
+                  <span class="flow-head"><svg class="icon" aria-hidden="true"><use href="#icon-wrench"/></svg>Run setup</span>
+                  <div class="row">
+                    <button id="acq-unfairplay-setup" type="button" class="primary" disabled><svg class="icon" aria-hidden="true"><use href="#icon-wrench"/></svg>Set up with this app</button>
+                  </div>
+                  <span id="acq-unfairplay-setup-note" class="note" aria-live="polite"></span>
+
+                  <details class="manual">
+                    <summary><svg class="icon" aria-hidden="true"><use href="#icon-terminal"/></svg>Run it yourself in Terminal instead</summary>
+                    <div class="row">
+                      <input id="acq-unfairplay-command" type="text" readonly aria-label="Setup command">
+                      <button id="acq-unfairplay-copy" type="button">Copy</button>
+                    </div>
+                    <div class="row row-tight"><button id="acq-unfairplay-recheck" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-refresh"/></svg>Check again</button></div>
+                  </details>
+                </div>
+              </li>
+            </ol>
+
+            <span class="note">Needs an Apple Silicon Mac with "Install iPhone &amp; iPad Apps" enabled and the <strong>native</strong> App Store app signed in to the <strong>same Apple ID</strong> that bought the .ipa. Setup asks for your Mac password through macOS's own prompt; it never passes through this app. Decrypting with a saved model needs no password.</span>
+            </details>
+
+            <details class="manual" id="acq-unfairplay-path-details">
+              <summary><svg class="icon" aria-hidden="true"><use href="#icon-folder"/></svg>Unfairplay location</summary>
+              <span class="note">Default: looks for an executable at <code id="acq-unfairplay-path-default"></code>. Set an exact path if it's installed somewhere else.</span>
+              <div class="row">
+                <input id="acq-unfairplay-path-input" type="text" aria-label="Path to the unfairplay binary" placeholder="Auto-detect">
+                <button id="acq-unfairplay-path-save" type="button">Save</button>
+                <button id="acq-unfairplay-path-reset" type="button">Reset</button>
+              </div>
+              <span id="acq-unfairplay-path-note" class="note" aria-live="polite"></span>
+            </details>
+          </div>
+
+          <div class="row">
+            <button id="acq-decrypt" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#icon-unlock"/></svg>Decrypt</button>
+            <button id="acq-verify" type="button" hidden disabled><svg class="icon" aria-hidden="true"><use href="#icon-shield"/></svg>Check only (dry run)</button>
+          </div>
+          <span id="acq-decrypt-note" class="note" aria-live="polite"></span>
+        </fieldset>
+
+        <div id="acq-result" class="result" aria-live="polite"></div>
+      </div>
+
+      <footer class="view-foot">
+        <div class="foot-status"><span id="acq-hint" class="note" aria-live="polite">Sign in to search.</span></div>
+        <div class="foot-actions">
+          <button id="acq-cancel" type="button" hidden><svg class="icon" aria-hidden="true"><use href="#icon-x"/></svg>Cancel</button>
+          <button id="acq-download" type="button" class="primary" disabled><svg class="icon" aria-hidden="true"><use href="#icon-acquire"/></svg>Download</button>
+        </div>
+      </footer>
+    </section>
+
+    <section class="view" id="view-install" aria-labelledby="title-install" hidden>
+      <header class="view-head">
+        <h2 id="title-install">Install on a simulator or device</h2>
+        <p class="meta">Use the file you just signed, or choose one that is already signed.</p>
+      </header>
+
+      <div class="view-body">
+        <fieldset class="card">
+          <legend>Signed .ipa</legend>
+          <div class="row">
+            <input id="install-path" type="text" readonly aria-label="Signed .ipa to install" placeholder="Filled after signing, or choose an already signed .ipa">
+            <button id="choose-install" type="button">Choose .ipa…</button>
+          </div>
+          <span id="install-note" class="note" aria-live="polite"></span>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>Target</legend>
+          <div class="row">
+            <select id="target" aria-label="Install target" disabled><option>Looking for targets…</option></select>
+            <button id="refresh-targets" type="button">Refresh</button>
+          </div>
+          <span id="target-note" class="note" aria-live="polite"></span>
+        </fieldset>
+
+        <fieldset class="card" id="checks-card" hidden>
+          <legend>Checks</legend>
+          <ul id="checks" class="checks"></ul>
+        </fieldset>
+      </div>
+
+      <footer class="view-foot">
+        <div class="foot-status"><span id="install-hint" class="note" aria-live="polite"></span></div>
+        <div class="foot-actions">
+          <button id="install" type="button" class="primary" disabled>Install</button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- Explore -->
+    <section class="view" id="view-explore" aria-labelledby="title-explore" hidden>
+      <header class="view-head">
+        <h2 id="title-explore">Explore an .ipa</h2>
+        <p class="meta">Browse, preview, and lightly edit a package's contents, then repackage it.</p>
+      </header>
+
+      <div class="view-body view-body-fill">
+        <fieldset class="card">
+          <legend class="legend-icon"><svg class="icon" aria-hidden="true"><use href="#icon-file"/></svg><span>Open .ipa</span></legend>
+          <div class="row">
+            <input id="explore-path" type="text" readonly aria-label="Opened .ipa" placeholder="Choose an .ipa to explore">
+            <button id="explore-choose" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-file"/></svg>Choose .ipa…</button>
+          </div>
+          <dl id="explore-counts" class="facts" hidden>
+            <div><dt>Total files</dt><dd id="explore-count-total">0</dd></div>
+            <div><dt>Library</dt><dd id="explore-count-lib">0</dd></div>
+            <div><dt>Resource</dt><dd id="explore-count-resource">0</dd></div>
+            <div><dt>Other</dt><dd id="explore-count-other">0</dd></div>
+          </dl>
+          <span id="explore-note" class="note" aria-live="polite"></span>
+        </fieldset>
+
+        <div id="explore-workspace" class="explore-grid" hidden>
+          <fieldset class="card explore-tree-card">
+            <legend class="legend-icon"><svg class="icon" aria-hidden="true"><use href="#icon-folder"/></svg><span>Contents</span></legend>
+            <div class="row">
+              <button id="explore-add" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg>Add file…</button>
+            </div>
+            <ul id="explore-tree" class="explore-tree" aria-label="Package contents"></ul>
+          </fieldset>
+
+          <fieldset class="card explore-preview-card">
+            <legend class="legend-icon"><svg class="icon" aria-hidden="true"><use href="#icon-table"/></svg><span>Preview</span></legend>
+            <div id="explore-preview-empty" class="note">Choose a file on the left to preview it.</div>
+            <div id="explore-preview" hidden>
+              <div class="row-head">
+                <code id="explore-preview-path" class="mono"></code>
+                <div class="row row-tight">
+                  <button id="explore-save" type="button" hidden><svg class="icon" aria-hidden="true"><use href="#icon-save"/></svg>Save</button>
+                  <button id="explore-delete" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-trash"/></svg>Delete</button>
+                </div>
+              </div>
+              <span id="explore-preview-note" class="note" aria-live="polite"></span>
+              <div id="explore-preview-body" class="explore-preview-body"></div>
+            </div>
+          </fieldset>
+        </div>
+
+        <div id="explore-result" class="result" aria-live="polite"></div>
+      </div>
+
+      <footer class="view-foot">
+        <div class="foot-status"><span id="explore-hint" class="note" aria-live="polite">Choose an .ipa to start.</span></div>
+        <div class="foot-actions">
+          <button id="explore-repackage" type="button" class="primary" disabled><svg class="icon" aria-hidden="true"><use href="#icon-package"/></svg>Repackage…</button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- Analyze -->
+    <section class="view" id="view-analyze" aria-labelledby="title-analyze" hidden>
+      <header class="view-head">
+        <h2 id="title-analyze">Analyze an .ipa</h2>
+        <p class="meta">Static, heuristic checks loosely modeled on OWASP MSTG's categories: trackers, hardcoded secrets, network/ATS, and permissions. Every finding needs a human look - none of this is a certainty.</p>
+      </header>
+
+      <div class="view-body view-body-fill">
+        <fieldset class="card">
+          <legend class="legend-icon"><svg class="icon" aria-hidden="true"><use href="#icon-shield"/></svg><span>Open .ipa</span></legend>
+          <div class="row">
+            <input id="analyze-path" type="text" readonly aria-label="Chosen .ipa" placeholder="Choose an .ipa to analyze">
+            <button id="analyze-choose" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-file"/></svg>Choose .ipa…</button>
+          </div>
+          <dl id="analyze-summary" class="facts" hidden>
+            <div><dt>Total findings</dt><dd id="analyze-count-total">0</dd></div>
+            <div><dt>High</dt><dd id="analyze-count-high">0</dd></div>
+            <div><dt>Medium</dt><dd id="analyze-count-medium">0</dd></div>
+            <div><dt>Low</dt><dd id="analyze-count-low">0</dd></div>
+            <div><dt>Info</dt><dd id="analyze-count-info">0</dd></div>
+          </dl>
+          <span id="analyze-note" class="note" aria-live="polite"></span>
+        </fieldset>
+
+        <p id="analyze-progress" class="note" aria-live="polite" hidden></p>
+
+        <div id="analyze-results" class="analyze-results" hidden></div>
+      </div>
+
+      <footer class="view-foot">
+        <div class="foot-status"><span id="analyze-hint" class="note" aria-live="polite">Choose an .ipa to start.</span></div>
+        <div class="foot-actions">
+          <button id="analyze-cancel" type="button" hidden><svg class="icon" aria-hidden="true"><use href="#icon-x"/></svg>Cancel</button>
+          <button id="analyze-run" type="button" class="primary" disabled><svg class="icon" aria-hidden="true"><use href="#icon-shield"/></svg>Analyze</button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- Activity -->
+    <section class="view" id="view-activity" aria-labelledby="title-activity" hidden>
+      <header class="view-head view-head-row">
+        <div>
+          <h2 id="title-activity">Activity</h2>
+          <p class="meta">Every step and every tool line from this session.</p>
+        </div>
+        <div class="head-tools">
+          <label class="check check-inline" for="follow"><input id="follow" type="checkbox" checked><span>Follow output</span></label>
+          <button id="copy-log" type="button">Copy</button>
+          <button id="save-log" type="button">Save…</button>
+          <button id="clear-log" type="button">Clear</button>
+        </div>
+      </header>
+
+      <div class="view-body view-body-fill">
+        <div class="activity">
+          <ol id="steps" class="steps" aria-label="Signing steps"></ol>
+          <pre id="log" class="log" tabindex="0" aria-label="Log output"></pre>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <dialog id="guide" aria-labelledby="guide-title">
+    <form method="dialog" class="guide">
+      <h2 id="guide-title">Get a certificate and profile</h2>
+
+      <section class="quick" aria-labelledby="quick-title">
+        <h3 id="quick-title">Let Xcode create them</h3>
+        <p>Xcode creates a placeholder app and its certificate and profile. You then sign as that placeholder, so the bundle ID changes. Xcode does the sign-in, so this app never sees your password.</p>
+        <div id="quick-empty" class="banner banner-warn" hidden>
+          <strong>No team found. </strong>Open Xcode, then Settings, then Accounts, add your Apple ID, and press Reload.
+        </div>
+        <div id="quick-form" class="quick-form">
+          <label class="field" for="dummy-team">
+            <span class="label">Team</span>
+            <select id="dummy-team" disabled><option>Looking for teams…</option></select>
+            <span id="dummy-team-note" class="note"></span>
+          </label>
+          <label class="field" for="dummy-device">
+            <span class="label">Device to register <span class="optional">optional</span></span>
+            <select id="dummy-device"><option value="">None, create without a device</option></select>
+            <span class="note">Development profiles install only on registered devices. Unlock the device first.</span>
+          </label>
+          <label class="field" for="dummy-bundle">
+            <span class="label">Placeholder bundle ID</span>
+            <input id="dummy-bundle" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" class="mono">
+          </label>
+        </div>
+        <div id="dummy-replace-row" class="field" hidden>
+          <label class="check" for="dummy-replace">
+            <input id="dummy-replace" type="checkbox">
+            <span>Replace the existing profile for this bundle ID</span>
+          </label>
+          <span class="note">The stored copy goes to the Trash and Xcode fetches a fresh one from Apple. Choose a device above to include it. Leave unchecked to reuse the profile you have.</span>
+        </div>
+        <div class="quick-actions">
+          <button type="button" id="dummy-create" class="primary" disabled>Create with Xcode</button>
+          <button type="button" id="dummy-reload">Reload</button>
+        </div>
+        <div class="quick-status">
+          <div class="bar bar-wide" id="dummy-bar" role="progressbar" aria-label="Placeholder app progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><div id="dummy-bar-fill" class="bar-fill"></div></div>
+          <p id="dummy-status" class="note" aria-live="polite"></p>
+        </div>
+        <p class="note">To replace a certificate, delete it under Certificate in the Sign view, then create again. Xcode makes a new one when none is usable.</p>
+      </section>
+
+      <details class="manual">
+        <summary>Use the Apple Developer portal instead</summary>
+      <p>A profile ties your app ID, your certificate and (for testing builds) your devices together. Apple only issues it from your developer account.</p>
+      <ol class="guide-steps">
+        <li>
+          <strong>Make sure the certificate is on this Mac.</strong>
+          In Xcode, open Settings, then Accounts, then Manage Certificates. A certificate with its private key appears in the Signing certificate list here.
+        </li>
+        <li>
+          <strong>Create or download the profile.</strong>
+          In the Apple Developer portal, open Profiles, register an App ID that matches your bundle ID, include your certificate and the device you will test on, then download the file.
+          <div class="row row-tight">
+            <button type="button" data-link="https://developer.apple.com/account/resources/profiles/list">Open Profiles in the portal</button>
+            <button type="button" data-link="https://developer.apple.com/account/resources/certificates/list">Open Certificates</button>
+          </div>
+        </li>
+        <li>
+          <strong>Import it.</strong>
+          Choose the downloaded .mobileprovision file. It is copied to the folder Xcode reads.
+          <div class="row row-tight">
+            <button type="button" id="guide-import" class="primary">Import profile…</button>
+            <button type="button" id="guide-reveal">Show profile folder</button>
+          </div>
+        </li>
+      </ol>
+      <p class="note">Xcode can also fetch profiles for a project: Settings, Accounts, then Download Manual Profiles. Rescan afterwards.</p>
+      </details>
+      <div class="row row-end">
+        <button type="submit" value="close">Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

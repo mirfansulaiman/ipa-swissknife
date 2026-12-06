@@ -1,0 +1,26 @@
+{
+  "name": "ipa-swissknife",
+  "version": "1.1.0",
+  "description": "Re-sign iOS .ipa files with a provisioning profile and install them on simulators and devices.",
+  "author": "mirfansulaiman (https://github.com/mirfansulaiman)",
+  "main": "main.js",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test \"tests/*.test.js\"",
+    "lint": "for f in main.js preload.js src/*.js src/frida/*.js renderer/*.js scripts/*.js tests/*.js; do node --check \"$f\" || exit 1; done",
+    "scan": "scripts/security-scan.sh",
+    "package": "electron-packager . \"IPA Swissknife\" --platform=darwin --arch=arm64 --out=dist --overwrite --app-bundle-id=com.ipaswissknife.app --app-category-type=public.app-category.developer-tools --asar.unpackDir=bin --ignore=\"^/(tests|scripts|dist|helper)($|/)\" --ignore=\"^/\\.gitignore$\"",
+    "postpackage": "scripts/sign-app.sh",
+    "bundle": "scripts/build-bundle.sh",
+    "notices": "node scripts/third-party-notices.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.0",
+    "electron": "45.3.3"
+  }
+}

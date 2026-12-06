@@ -1,0 +1,7 @@
+# Gitleaks config for IPA Swissknife. Extends the default rules.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Synthetic secrets that the Analyze tests feed to the secret scanner on purpose"
+paths = ['''App/tests/analyze\.test\.js''']

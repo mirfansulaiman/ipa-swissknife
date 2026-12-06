@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" font-family="-apple-system, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">IPA Swissknife workflow</title>
+  <desc id="d">Acquire from the App Store, decrypt with Frida or unfairplay, optionally explore or analyze, then sign and install on a simulator or device.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker>
+  </defs>
+  <rect width="960" height="300" rx="12" fill="#F8FAFC"/>
+  <g font-size="15" font-weight="600" fill="#0F172A" text-anchor="middle">
+    <rect x="20" y="110" width="140" height="70" rx="10" fill="#DBEAFE" stroke="#2563EB"/>
+    <text x="90" y="141">1. Acquire</text>
+    <text x="90" y="162" font-size="12" font-weight="400" fill="#334155">App Store download</text>
+
+    <rect x="200" y="40" width="150" height="60" rx="10" fill="#FEF3C7" stroke="#D97706"/>
+    <text x="275" y="67">2a. Frida</text>
+    <text x="275" y="86" font-size="12" font-weight="400" fill="#334155">jailbroken device</text>
+    <rect x="200" y="190" width="150" height="60" rx="10" fill="#FEF3C7" stroke="#D97706"/>
+    <text x="275" y="217">2b. unfairplay</text>
+    <text x="275" y="236" font-size="12" font-weight="400" fill="#334155">on this Mac</text>
+
+    <rect x="400" y="40" width="150" height="60" rx="10" fill="#E0E7FF" stroke="#4F46E5"/>
+    <text x="475" y="67">3a. Explore</text>
+    <text x="475" y="86" font-size="12" font-weight="400" fill="#334155">browse, edit, repack</text>
+    <rect x="400" y="190" width="150" height="60" rx="10" fill="#E0E7FF" stroke="#4F46E5"/>
+    <text x="475" y="217">3b. Analyze</text>
+    <text x="475" y="236" font-size="12" font-weight="400" fill="#334155">static security checks</text>
+
+    <rect x="600" y="110" width="140" height="70" rx="10" fill="#DCFCE7" stroke="#16A34A"/>
+    <text x="670" y="141">4. Sign</text>
+    <text x="670" y="162" font-size="12" font-weight="400" fill="#334155">cert + profile</text>
+
+    <rect x="790" y="110" width="150" height="70" rx="10" fill="#DCFCE7" stroke="#16A34A"/>
+    <text x="865" y="141">5. Install</text>
+    <text x="865" y="162" font-size="12" font-weight="400" fill="#334155">simulator or device</text>
+  </g>
+  <g stroke="#475569" stroke-width="2" fill="none" marker-end="url(#a)">
+    <path d="M160 135L198 75"/><path d="M160 155L198 215"/>
+    <path d="M350 70L398 70"/><path d="M350 220L398 220"/>
+    <path d="M350 80L398 205"/><path d="M350 210L398 85"/>
+    <path d="M550 70L598 130"/><path d="M550 220L598 160"/>
+    <path d="M740 145L788 145"/>
+    <path d="M350 52C440 -8 590 -8 655 108"/>
+  </g>
+  <text x="480" y="285" font-size="12" fill="#64748B" text-anchor="middle">Explore and Analyze are optional. An .ipa you already have can start at step 3 or 4.</text>
+</svg>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" font-family="-apple-system, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">IPA Swissknife architecture</title>
+  <desc id="d">Sandboxed renderer talks to the main process through a preload bridge. The main process checks the sender and validates input, then calls plain Node modules that run macOS tools, the Go App Store helper, unfairplay and Frida.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker>
+  </defs>
+  <rect width="960" height="470" rx="12" fill="#F8FAFC"/>
+  <g fill="#0F172A" font-size="15" font-weight="600">
+    <rect x="30" y="25" width="900" height="70" rx="10" fill="#E0E7FF" stroke="#4F46E5"/>
+    <text x="50" y="53">Renderer  ·  renderer/index.html, renderer.js</text>
+    <text x="50" y="76" font-size="12" font-weight="400" fill="#334155">Sandboxed, context isolation, no Node, CSP 'self'. Six views: Acquire, Sign, Explore, Analyze, Install, Activity</text>
+
+    <rect x="30" y="125" width="900" height="70" rx="10" fill="#DBEAFE" stroke="#2563EB"/>
+    <text x="50" y="153">Main process  ·  main.js + preload.js bridge (window.signer.*)</text>
+    <text x="50" y="176" font-size="12" font-weight="400" fill="#334155">Accepts IPC only from the app's own page (src/ipcGuard.js), validates every argument, one exclusive job at a time</text>
+
+    <rect x="30" y="225" width="900" height="80" rx="10" fill="#DCFCE7" stroke="#16A34A"/>
+    <text x="50" y="253">Core modules  ·  src/*.js (plain Node, unit-tested)</text>
+    <text x="50" y="276" font-size="12" font-weight="400" fill="#334155">signer · profiles · identities · ipa · devices · appstore · decrypt · unfairplay · explorer · analyze · macho · dummy · pipeline</text>
+    <text x="50" y="295" font-size="12" font-weight="400" fill="#334155">Tools run with argument arrays through src/exec.js, never a shell</text>
+  </g>
+  <g font-size="13" font-weight="600" fill="#0F172A" text-anchor="middle">
+    <rect x="30" y="345" width="210" height="95" rx="10" fill="#FEF3C7" stroke="#D97706"/>
+    <text x="135" y="372">macOS / Xcode tools</text>
+    <text x="135" y="394" font-size="11" font-weight="400" fill="#334155">codesign, security, xcrun,</text>
+    <text x="135" y="410" font-size="11" font-weight="400" fill="#334155">xcodebuild, unzip, plutil, sqlite3</text>
+
+    <rect x="260" y="345" width="210" height="95" rx="10" fill="#FEF3C7" stroke="#D97706"/>
+    <text x="365" y="372">bin/appstore-helper (Go)</text>
+    <text x="365" y="394" font-size="11" font-weight="400" fill="#334155">ipatool pkg/appstore over TLS,</text>
+    <text x="365" y="410" font-size="11" font-weight="400" fill="#334155">session sealed AES-256-GCM</text>
+
+    <rect x="490" y="345" width="210" height="95" rx="10" fill="#FEF3C7" stroke="#D97706"/>
+    <text x="595" y="372">unfairplay</text>
+    <text x="595" y="394" font-size="11" font-weight="400" fill="#334155">decrypt on this Mac; setup as root</text>
+    <text x="595" y="410" font-size="11" font-weight="400" fill="#334155">only via the macOS admin prompt</text>
+
+    <rect x="720" y="345" width="210" height="95" rx="10" fill="#FEF3C7" stroke="#D97706"/>
+    <text x="825" y="372">Frida</text>
+    <text x="825" y="394" font-size="11" font-weight="400" fill="#334155">src/frida agent on a jailbroken</text>
+    <text x="825" y="410" font-size="11" font-weight="400" fill="#334155">device or vphone guest</text>
+  </g>
+  <g stroke="#475569" stroke-width="2" marker-end="url(#a)">
+    <path d="M480 95L480 123"/><path d="M480 195L480 223"/>
+    <path d="M135 305L135 343"/><path d="M365 305L365 343"/><path d="M595 305L595 343"/><path d="M825 305L825 343"/>
+  </g>
+  <text x="490" y="113" font-size="11" fill="#64748B">IPC (invoke)</text>
+</svg>
